@@ -4,7 +4,7 @@ class Gdal < Formula
   url "https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz"
   sha256 "5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea"
   license "MIT"
-  revision 7
+  revision 8
   compatibility_version 2
 
   livecheck do
@@ -103,7 +103,8 @@ class Gdal < Formula
 
     osgeo_ext = site_packages/"osgeo"
     rpaths = [rpath, rpath(source: osgeo_ext)]
-    ENV.append "LDFLAGS", "-Wl,#{rpaths.map { |rp| "-rpath,#{rp}" }.join(",")}"
+    linker_rpaths = rpaths.map { |rp| "-rpath,#{rp}" }.join(",")
+    ENV.append "LDFLAGS", "-Wl,#{linker_rpaths}"
     # keep C++ standard in sync with `abseil.rb`
     args = %W[
       -DENABLE_PAM=ON
